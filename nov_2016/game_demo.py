@@ -30,14 +30,14 @@ class MyApplication(arcade.Window):
             self.coin_list.append(coin)
 
     def on_draw(self):
-        arcade.start_render()
+        self.clear()
         output = f"Score: {self.score:02d}"
         if self.is_stopped:
             arcade.draw_text(output, 10, 10, arcade.color.WHITE, 10)
         self.is_stopped = True
         self.all_sprites_list.draw()
 
-    def animate(self, delta_time):
+    def on_update(self, delta_time):
         self.all_sprites_list.update()
         hit_list = arcade.check_for_collision_with_list(
             self.player_sprite,
